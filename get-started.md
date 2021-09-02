@@ -17,8 +17,9 @@ But there is more: most of O3Tanks logics are running inside *containers*, which
 ## 2. Install O3Tanks
 
 Before continuing, verify you meet the following system requirements:
-- Linux-based operating system with a POSIX-compliant shell;
+- Linux-based operating system with a POSIX-compliant shell.
 - Docker Engine 19.03 (or greater), both root and rootless mode are supported. See [official documentation](https://docs.docker.com/get-docker/) for installation details.
+- If you have a NVIDIA GPU, proprietary drivers and NVIDIA Container Toolkit are required to open graphics runtimes (e.g. editor). See [official documentation](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) for installation details.
 
 Open a new shell session (terminal) and clone this repository into a directory of your choice:
 ```
