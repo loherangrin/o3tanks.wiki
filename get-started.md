@@ -82,8 +82,9 @@ O3TANKS_DATA_DIR=<choose_a_directory>
 
 Add a new O3DE version using `install` command. In this case, you will download the latest version of the engine source code from the official repository:
 ```
-o3tanks install development
+o3tanks install engine --as development
 ```
+> **Note**: O3DE supports three different installation setups, which define how the engine is related to its projects. O3Tanks will install the most convenient one for a daily use (i.e. project-centric with a pre-built engine). If you need a different setup, pass `--engine-centric` or `--project-centric/engine-source` options in the previous command.
 
 In containerized and hybrid modes, since this is the first time, O3Tanks will build the container images that are needed for its execution (`builder`, `cli`, `updater`). This process may take several minutes, but it is required only once.
 
@@ -106,21 +107,28 @@ cd <YOUR_WORKSPACE_DIR>/my_project
 
 Then, initialize the project using `init` command. You must supply the engine version to bind and, if you want, an alternative name for the project. This may be useful if you are using different naming conventions between the project source code and your filesystem (in this example, `snake_case` is used for the filesystem and `CamelCase` for the project code). If not provided, the directory name will be used by default:
 ```
-o3tanks init --engine development --as MyProject
+o3tanks init project --as MyProject --engine development
 ```
 
 ## 5. Develop the project
 
-You need to open the editor to start developing the O3DE project. Use the `open` command (requires O3Tanks v0.2.0 or greater):
+You need to open the editor to develop a scene in your O3DE project. Use the `open` command (requires O3Tanks v0.2.0 or greater):
 ```
 o3tanks open
 ```
 
-How to use O3DE is out-of-scope for this guide. Please refer to the [official documentation](https://o3de.org/docs/user-guide/) for more details about the editor.
+O3Tanks will start to build the dynamic libraries that are required to launch the editor. This operation is performed automatically only the first time that you open a project, or after cleaning its intermediate files.
+
+If you plan to edit C++ files of the engine or the project, you will need to force a rebuild manually prior opening the editor. You can use `build` command:
+```
+o3tanks build tools
+````
+
+How to populate a scene with entities and components is out-of-scope for this guide. Please refer to the [official documentation](https://o3de.org/docs/user-guide/) for more details about the editor.
 
 ## 6. Run the project
 
-To try out your project, you need to compile the source code first. Use the `build` command, specifying which runtime you want to create:
+To try out your project as a standalone application, you need to compile the source code first. Use the `build` command, specifying which runtime you want to create:
 - `client` - Standard application (requires O3Tanks v0.2.0 or greater).
 - `server` - Dedicated application without audio and rendering capabilities. It is mean for multiplayer servers.
 
@@ -171,12 +179,12 @@ O3DE is under development and new changes are released frequently, so your local
 
 You can check if there are new updates using `refresh` command. Please provide the engine version as argument, in this example `development`:
 ```
-o3tanks refresh development
+o3tanks refresh engine development
 ```
 
-If there is at least one update, you can apply it using the `upgrade` command. It will download all new changes from the repository where the engine version was cloned from and it rebuild all the related images automatically. The operation may take several minutes:
+If there is at least one update, you can apply it using the `upgrade` command. It will download all new changes from the repository where the engine version was cloned from and it rebuild all the related installations automatically. The operation may take several minutes:
 ```
-o3tanks upgrade development
+o3tanks upgrade engine development
 ```
 
 ## 9. Update O3Tanks
