@@ -1,16 +1,11 @@
 # Cheat Sheet
 
-This page contains a visual map with all commands and options that are available in O3Tanks. They are grouped and sorted to create a full workflow for game development, from the initial setup of the machine to the final release of the game.
+The cheat sheet is an A4-size page containing all commands and options that are available in O3Tanks. They are grouped and sorted to create a full workflow for game development, from the initial setup of the machine to the final release of the game.
 
-
-![](cheat-sheets/o3tanks_cheatsheet_20220112_lowres.png)
+| Standard Version | Printer-friendly Version |
+| :---: | :---: |
+| [![](cheat-sheets/o3tanks_cheatsheet_20220112_colors_thumb.png)](cheat-sheets/o3tanks_cheatsheet_20220112_colors.png) | [![](cheat-sheets/o3tanks_cheatsheet_20220112_bw_thumb.png)](cheat-sheets/o3tanks_cheatsheet_20220112_bw.png) |
 
 **Legend:**
-- colored block: available in `main` branch;
-- dimmed block: planned for a future version (see [issue tracker](../milestones) for details).
-
-**Download:**
-| Version | Description |
-| :--- | :--- |
-| [High-resolution](cheat-sheets/o3tanks_cheatsheet_20220112_hires.png) | Detailed version (300 DPI) |
-| [Printer-friendly](cheat-sheets/o3tanks_cheatsheet_20220112_print.png) | Black & white version for printing |
+- colored blocks: available in the latest development version (in `main` branch);
+- dimmed blocks: planned for a future version (see [issue tracker](../milestones) for details).
