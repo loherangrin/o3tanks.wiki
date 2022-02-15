@@ -21,7 +21,10 @@ This page is a collection of O3Tanks commands that you can use in different scen
 - [uninstall a third-party gem](#uninstall-a-third-party-gem)
 
 **Projects**
-
+- [create a new empty project](#create-a-new-empty-project)
+- [run a single-player project](#run-a-single-player-project)
+- [run a single-player project (from a specific level)](#run-a-single-player-project-from-a-specific-level)
+- [run a multiplayer project in a container network](#run-a-multiplayer-project-in-a-container-network)
 
 ## Engines
 
@@ -101,3 +104,55 @@ o3tanks uninstall gem <gem_version_name>
 ```
 
 ## Projects
+A project contains all assets, configurations and source files that define a runnable application in O3DE.
+
+### Create a new empty project
+```
+mkdir <project_dir>
+cd <project_dir>
+o3tanks init project --as <project_name>
+```
+> If you want to activate only the minimum set of required gems, append `--minimal` option at the end of the command.
+
+### Run a single-player project
+```
+cd <project_dir>
+o3tanks build client
+o3tanks run client
+```
+
+### Run a single-player project (from a specific level)
+```
+cd <project_dir>
+o3tanks build client
+o3tanks run client --level <level_name>
+```
+> `<level_name>` is one of the directory names that you can find inside `<project_dir>/Levels` directory.
+
+### Run a multiplayer project in a container network
+> Following steps requires that **containerization mode** is active.
+
+Create a new container network according to your needs (internal only, with internet access, etc.)
+```
+docker network create <your_options> <network_name>
+```
+Build all required binaries (only once):
+```
+cd <project_dir>
+o3tanks build tools
+o3tanks build client
+o3tanks build server
+o3tanks build assets
+```
+Run the server:
+```
+export O3TANKS_NETWORK=<network_name>
+o3tanks run server
+```
+> You can change the listening port appending `--listen <port>`. If you are using a console file to set the starting behavior, it won't be loaded automatically anymore and you have to append `--console-command exec[server.cfg]` too.
+
+Open a new terminal session for each client:
+```
+export O3TANKS_NETWORK=<network_name>
+o3tanks run client --connect
+```
