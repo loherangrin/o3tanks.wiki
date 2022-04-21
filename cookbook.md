@@ -32,11 +32,22 @@ This page is a collection of O3Tanks commands that you can use in different scen
 
 **Projects**
 - [create a new empty project](#create-a-new-empty-project)
+- [open a project in the scene editor](#open-a-project-in-the-scene-editor)
 - [run a single-player project](#run-a-single-player-project)
 - [run a single-player project (from a specific level)](#run-a-single-player-project-from-a-specific-level)
 - [run a multiplayer project in a container network](#run-a-multiplayer-project-in-a-container-network)
+- [show the active gem versions](#show-the-active-gem-versions)
 - [show the linked engine version](#show-the-linked-engine-version)
 - [switch the linked engine version](#switch-the-linked-engine-version)
+
+**Others**
+- [activate containerized mode](#activate-containerized-mode)
+- [activate hybrid mode](#activate-hybrid-mode-limited-containers)
+- [activate native mode](#activate-native-mode-no-containers)
+- [change the storage directory (for engines and gems)](#change-the-storage-directory-for-engines-and-gems)
+- [force a GPU card](#force-a-gpu-card)
+- [run in headless mode](#run-in-headless-mode)
+
 
 ## Engines
 Multiple installations of O3DE engine can exist on the same system. Each one is identified by an unique name (called *version*) that can be chosen arbitrary by the user. This must not be confused with the *release number* of O3DE engine (e.g. 2107.1, 2111.1, ...), since multiple versions may refer to the same engine release number.
@@ -226,17 +237,36 @@ o3tanks init project --as <project_name> --engine <engine_version>
 ```
 > If you want to activate only the minimum set of required gems, append `--minimal` option at the end of the command.
 
+### Open a project in the scene editor
+Build required libraries (only once after the the project creation, or anytime that project source files are changed):
+```
+cd <project_dir>
+o3tanks build tools
+```
+Then:
+```
+o3tanks open editor
+```
+
 ### Run a single-player project
+Build the project launcher (only once after the the project creation, or anytime that project source files are changed):
 ```
 cd <project_dir>
 o3tanks build client
+```
+Then:
+```
 o3tanks run client
 ```
 
 ### Run a single-player project (from a specific level)
+Build the project launcher (only once after the the project creation, or anytime that project source files are changed):
 ```
 cd <project_dir>
 o3tanks build client
+```
+Then:
+```
 o3tanks run client --level <level_name>
 ```
 > `<level_name>` is one of the directory names that you can find inside `<project_dir>/Levels` directory.
@@ -248,7 +278,7 @@ Create a new container network according to your needs (internal only, with inte
 ```
 docker network create <your_options> <network_name>
 ```
-Build all required binaries (only once):
+Build all required binaries (only once after the the project creation, or anytime that project source files are changed):
 ```
 cd <project_dir>
 o3tanks build tools
@@ -269,6 +299,14 @@ export O3TANKS_NETWORK=<network_name>
 o3tanks run client --connect
 ```
 
+> By default the server opens a window to show the current scene for debugging / troubleshooting. If you need an headless instance (e.g. running on a remote server), set the following environment variable `export O3TANKS_GPU=none` before running the `run` command
+
+### Show the active gem versions
+```
+cd <project_dir>
+o3tanks settings
+```
+
 ### Show the linked engine version
 ```
 cd <project_dir>
@@ -280,4 +318,51 @@ o3tanks settings
 cd <project_dir>
 o3tanks clean --force
 o3tanks open editor --engine <new_engine_version>
+```
+
+## Others
+
+## Activate containerized mode
+```
+export O3TANKS_NO_CONTAINERS=0
+```
+> This is the default setting on Linux. Not available yet on Windows and MacOS
+
+### Activate hybrid mode (limited containers)
+```
+export O3TANKS_NO_CONTAINERS=0
+export O3TANKS_NO_CLI_CONTAINER=1
+```
+> Not available yet on Windows and MacOS
+
+### Activate native mode (no containers)
+```
+export O3TANKS_NO_CONTAINERS=1
+```
+> This is the only available mode on Windows and MacOS. It is active by default oh these operating systems
+
+### Change the storage directory (for engines and gems)
+> Following steps requires that **native mode** is active.
+```
+export O3TANKS_DATA_DIR=<absolute_filesystem_path>
+```
+
+### Force a GPU card
+> Following steps requires that **containerization mode** is active.
+
+- Low-power consumption card for common applications
+```
+export O3TANKS_GPU=integrate
+```
+
+- Dedicated card for 3D graphics
+```
+export O3TANKS_GPU=discrete
+```
+> If not provided, the tool will try automatically to find the most suitable card for the current command
+
+### Run in headless mode
+> Following steps requires that **containerization mode** is active.
+```
+export O3TANKS_DISPLAY=none
 ```
