@@ -36,6 +36,8 @@ This page is a collection of O3Tanks commands that you can use in different scen
 - [run a single-player project](#run-a-single-player-project)
 - [run a single-player project (from a specific level)](#run-a-single-player-project-from-a-specific-level)
 - [run a multiplayer project in a container network](#run-a-multiplayer-project-in-a-container-network)
+- [clean built files (for source code)](#clean-built-files-for-source-code)
+- [clean cached files (for assets)](#clean-cached-files-for-assets)
 - [show the active gem versions](#show-the-active-gem-versions)
 - [show the linked engine version](#show-the-linked-engine-version)
 - [switch the linked engine version](#switch-the-linked-engine-version)
@@ -45,6 +47,7 @@ This page is a collection of O3Tanks commands that you can use in different scen
 - [activate hybrid mode](#activate-hybrid-mode-limited-containers)
 - [activate native mode](#activate-native-mode-no-containers)
 - [change the storage directory (for engines and gems)](#change-the-storage-directory-for-engines-and-gems)
+- [force a container OS](#force-a-container-os)
 - [force a GPU card](#force-a-gpu-card)
 - [run in headless mode](#run-in-headless-mode)
 
@@ -301,6 +304,21 @@ o3tanks run client --connect
 
 > By default the server opens a window to show the current scene for debugging / troubleshooting. If you need an headless instance (e.g. running on a remote server), set the following environment variable `export O3TANKS_GPU=none` before running the `run` command
 
+### Clean built files (for source code)
+```
+cd <project_dir>
+o3tanks clean --build
+```
+> All available configurations will be cleaned. If you need to limit to a specific one, append `--config <config_name>`
+
+> If the project is corrupted, append `--force` to restore it to a valid state
+
+### Clean cached files (for assets)
+```
+cd <project_dir>
+o3tanks clean --cache
+```
+
 ### Show the active gem versions
 ```
 cd <project_dir>
@@ -346,6 +364,20 @@ export O3TANKS_NO_CONTAINERS=1
 ```
 export O3TANKS_DATA_DIR=<absolute_filesystem_path>
 ```
+
+### Force a container OS
+> Following steps requires that **containerization mode** is active.
+```
+export O3TANKS_CONTAINER_OS=<distro_name>:<distro_version>
+```
+Supported distro are:
+- `arch`
+- `debian`
+- `fedora`
+- `open-suse`
+- `ubuntu`
+
+> If not provided, the suggested operating system `ubuntu:20.04` is used for all containers
 
 ### Force a GPU card
 > Following steps requires that **containerization mode** is active.
