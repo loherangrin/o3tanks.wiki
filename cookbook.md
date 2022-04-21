@@ -3,10 +3,15 @@
 This page is a collection of O3Tanks commands that you can use in different scenarios. They are grouped by topic and accessed quickly by the following index:
 
 **Engines**
-- [install a new engine version (from repository)](#install-a-new-engine-version-from-repository)
+- [install a new engine version (from the main repository)](#install-a-new-engine-version-from-the-main-repository)
+- [install a new engine version (from a fork)](#install-a-new-engine-version-from-a-fork)
 - [install a new engine version (from an existing installation)](#install-a-new-engine-version-from-an-existing-installation)
+- [install a new engine version (using a specific build workflow)](#install-a-new-engine-version-using-a-specific-build-workflow)
+- [install a new engine version (using a specific configuration)](#install-a-new-engine-version-using-a-specific-configuration)
+- [add a configuration to an engine version](#add-a-configuration-to-an-engine-version)
 - [duplicate an existing engine version](#duplicate-an-existing-engine-version)
 - [show installed engine versions](#show-installed-engine-versions)
+- [upgrade an engine version](#upgrade-an-engine-version)
 - [uninstall an engine version](#uninstall-an-engine-version)
 
 **Built-in gems**
@@ -36,14 +41,26 @@ This page is a collection of O3Tanks commands that you can use in different scen
 ## Engines
 Multiple installations of O3DE engine can exist on the same system. Each one is identified by an unique name (called *version*) that can be chosen arbitrary by the user. This must not be confused with the *release number* of O3DE engine (e.g. 2107.1, 2111.1, ...), since multiple versions may refer to the same engine release number.
 
-### Install a new engine version (from repository)
+### Install a new engine version (from the main repository)
 ```
 o3tanks install engine --tag <release_number> --as <engine_version>
 ```
-> If you want to use the latest source code, replace `--tag` option with: `--branch development`
+> If you want to use the latest source code, replace `--tag` option with `--branch development`
+
+> If you need a specific revision (e.g. for troubleshooting), replace `--tag` option with `--commit <hash>`
+
+> Engine is installed as `sdk` with `profile` config only. Please refer to [Install a new engine version (using a specific build workflow)](#install-a-new-engine-version-using-a-specific-build-workflow) and [Install a new engine version (using a specific configuration)](#install-a-new-engine-version-using-a-specific-configuration) if you need a different combination
+
+### Install a new engine version (from a fork)
+```
+o3tanks install engine --fork <github_username>/<project_name> --branch <branch_name> --as <engine_version>
+```
+> *Fork* is a copy repository of the main one on GitHub. If you are using a generic GIT repository on a different host, please replace `--fork` option with: `--repository <url>`
+
+> Engine is installed as `sdk` with `profile` config only. Please refer to [Install a new engine version (using a specific build workflow)](#install-a-new-engine-version-using-a-specific-build-workflow) and [Install a new engine version (using a specific configuration)](#install-a-new-engine-version-using-a-specific-configuration) if you need a different combination
 
 ### Install a new engine version (from an existing installation)
-The following steps allow to save bandwidth when an engine installation already exists on the system. Only missing/updated files are downloaded from the main repository, but it requires to build everything from scratch
+The following steps allow to save bandwidth when an engine installation already exists on the system. Only missing/updated files are downloaded from the main repository, but it requires to build everything from scratch.
 ```
 cp --archive <data_dir>/o3tanks-source_<existing_version> <data_dir>/o3tanks-source_<new_version>
 
@@ -52,9 +69,52 @@ git checkout <new_release_number>
 
 o3tanks install engine --tag <new_release_number> --as <new_version> --force
 ```
+> Engine is installed as `sdk` with `profile` config only. Please refer to [Install a new engine version (using a specific build workflow)](#install-a-new-engine-version-using-a-specific-build-workflow) and [Install a new engine version (using a specific configuration)](#install-a-new-engine-version-using-a-specific-configuration) if you need a different combination
+
+### Install a new engine version (using a specific build workflow)
+A *build workflow* defines how the engine is related to its linked projects, affecting the behavior of build commands and where their output binaries are stored.
+
+- All projects are built inside the engine:
+```
+o3tanks install engine --engine-centric <other_installation_options>
+```
+
+- The engine is built inside each project:
+```
+o3tanks install engine --project-centric/engine-source <other_installation_options>
+```
+
+- The engine is built only once and each project links against it (as a SDK). It is recommended for daily usage and it is the default option when none is provided:
+```
+o3tanks install engine --project-centric/engine-prebuilt <other_installation_options>
+```
+
+### Install a new engine version (using a specific configuration)
+A *configuration* defines which optimizations the compiler must apply while installing the engine.
+
+- No optimizations and add debug symbols:
+```
+o3tanks install engine --config debug <other_installation_options>
+```
+
+- Non-aggressive optimizations and add debug symbols. It is recommended for daily usage and it is the default option when none is provided:
+```
+o3tanks install engine --config profile <other_installation_options>
+```
+
+- Non-aggressive optimizations and no debug symbols:
+```
+o3tanks install engine --config release <other_installation_options>
+```
+
+### Add a configuration to an engine version
+```
+o3tanks install engine --config <new_config> --as <engine_version> --force <first_installation_options>
+```
+> In `<first_installation_options>` must be provided all options that were used to get the engine from at its first installation, i.e. one or more from `--tag <release>`, `--branch <name>`, `--commit <hash>`, `--repository <url>`, `--fork <username>/<project>`, `--workflow <build_workflow>`
 
 ### Duplicate an existing engine version
-Following steps allow to create a new engine installation without downloading and building any file
+Following steps allow to create a new engine installation without downloading and building any file.
 ```
 cp --archive <data_dir>/o3tanks-source_<existing_version> <data_dir>/o3tanks-source_<new_version>
 cp --archive <data_dir>/o3tanks-build_<existing_version> <data_dir>/o3tanks-build_<new_version>
@@ -65,6 +125,15 @@ cp --archive <data_dir>/o3tanks-install_<existing_version> <data_dir>/o3tanks-in
 ```
 o3tanks list
 ```
+
+### Upgrade an engine version
+```
+o3tanks refresh engine <engine_version>
+o3tanks upgrade engine <engine_version>
+```
+> If the version is tracking a release number (e.g. it was installed using `--tag` option), only fixes for that specific release would be installed (e.g. 2111.1.0 > 2111.1.5). To upgrade to a newer major release (e.g. 2111.1.x > 2205.1.x), please follow the steps at [Install a new engine version (from an existing installation)](#install-a-new-engine-version-from-an-existing-installation) and then [Switch the linked engine version](#switch-the-linked-engine-version) for any project that must be upgraded.
+
+> If the version is tracking `development`, all latest files will be installed and no other actions are required.
 
 ### Uninstall an engine version
 ```
