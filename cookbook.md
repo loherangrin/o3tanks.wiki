@@ -32,6 +32,7 @@ This page is a collection of O3Tanks commands that you can use in different scen
 
 **Projects**
 - [create a new empty project](#create-a-new-empty-project)
+- [install an existing project (from a repository)](#install-an-existing-project-from-a-repository)
 - [open a project in the scene editor](#open-a-project-in-the-scene-editor)
 - [run a single-player project](#run-a-single-player-project)
 - [run a single-player project (from a specific level)](#run-a-single-player-project-from-a-specific-level)
@@ -244,6 +245,14 @@ cd <project_dir>
 o3tanks init project --as <project_name> --engine <engine_version>
 ```
 > If you want to activate only the minimum set of required gems, append `--minimal` option at the end of the command.
+
+### Install an existing project (from a repository)
+```
+mkdir <project_dir>
+cd <project_dir>
+o3tanks install project <repository_url>
+```
+> If the project contains a O3Tanks settings file, it will ask to install all dependencies (engine, gems, ...) automatically
 
 ### Open a project in the scene editor
 Build required libraries (only once after the the project creation, or anytime that project source files are changed):
