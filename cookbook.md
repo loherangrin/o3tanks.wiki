@@ -41,6 +41,11 @@ This page is a collection of O3Tanks commands that you can use in different scen
 - [show the active gem versions](#show-the-active-gem-versions)
 - [show the linked engine version](#show-the-linked-engine-version)
 - [switch the linked engine version](#switch-the-linked-engine-version)
+- [export a single-player project to an archive (all levels)](#export-a-single-player-project-to-an-archive-all-levels)
+- [export a single-player project to an archive (only a single level)](#export-a-single-player-project-to-an-archive-only-a-single-level)
+- [export a single-player project to an archive (re-using an existing build)](#export-a-single-player-project-to-an-archive-re-using-an-existing-build)
+- [export a multiplayer project to a container image](#export-a-multiplayer-project-to-a-container-image)
+- [select assets to be exported](#select-assets-to-be-exported)
 
 **Others**
 - [activate containerized mode](#activate-containerized-mode)
@@ -336,6 +341,56 @@ o3tanks settings
 cd <project_dir>
 o3tanks clean --force
 o3tanks open editor --engine <new_engine_version>
+```
+
+### Export a single-player project to an archive (all levels)
+```
+cd <project_dir>
+o3tanks export client
+```
+> The filename is generated automatically according to your project name. Append `--as <name>` to define a new one.
+
+> The file extension is calculated automatically according to your operating system. On Windows is set to `.zip`, whereas Linux and MacOS uses `.tar.gz`. Append `--type <extension>` if you need to force a specific archive type.
+
+### Export a single-player project to an archive (only a single level)
+```
+cd <project_dir>
+o3tanks export client --level <level_name>
+```
+> The filename is generated automatically according to your project name. Append `--as <name>` to define a new one.
+
+> The file extension is calculated automatically according to your operating system. On Windows is set to `.zip`, whereas Linux and MacOS uses `.tar.gz`. Append `--type <extension>` if you need to force a specific archive type.
+
+### Export a single-player project to an archive (re-using an existing build)
+```
+cd <project_dir>
+o3tanks export client --no-build --no-process
+```
+> The filename is generated automatically according to your project name. Append `--as <name>` to define a new one.
+
+> The file extension is calculated automatically according to your operating system. On Windows is set to `.zip`, whereas Linux and MacOS uses `.tar.gz`. Append `--type <extension>` if you need to force a specific archive type.
+
+### Export a multiplayer project to a container image
+> Following steps requires that **containerization mode** is active.
+```
+cd <project_dir>
+o3tanks export server --as <image_name> --type container
+```
+The resulting container image is already configured to run as an headless dedicated server. Its behavior can be customized appending any additional *console variables* to the command used to start the container. For instance, to listen on a specific address:
+```
+docker run -it --network <network_name> --ip <server_ip> <...> <image_name> +sv_port <server_ip> +host
+```
+> *Note*: The resulting container image **don't contain any security setting**. It isn't intended for running in a production environment!
+
+### Select assets to be exported
+Previous export commands regenerate two pack files (`game_<platform>.pak` and `engine_<platform>.pak`) at each execution. If you need a more fine-grained control over exported assets, you can open Asset Bundler using:
+```
+o3tanks export assets
+```
+Follow [O3DE official documentation](https://www.o3de.org/docs/user-guide/packaging/asset-bundler/bundle-assets-for-release) for instructions about how to generate `pak` files using the graphical interface. Then, export the project injecting the new bundles:
+```
+cd <project_dir>
+o3tanks export client --bundle <new_bundle_1> --bundle <new_bundle_2> <...>
 ```
 
 ## Others
